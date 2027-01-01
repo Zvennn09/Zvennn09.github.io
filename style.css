@@ -1,0 +1,54 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font-family: "Segoe UI", system-ui, Arial, sans-serif; background: #fff9fa; color: #33262b; line-height: 1.65; }
+nav { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 6%; background: rgba(255,249,250,.92); backdrop-filter: blur(8px); border-bottom: 1px solid #f6dde4; }
+.brand { font-size: 1.3rem; font-weight: 800; text-decoration: none; color: #33262b; }
+.brand span { color: #c2527a; }
+.links { display: flex; flex-wrap: wrap; gap: 4px; }
+.links a { padding: 6px 12px; border-radius: 20px; text-decoration: none; color: #5d474f; transition: background .25s, color .25s; }
+.links a:hover, .links a.active { background: #ffe1ea; color: #a83560; }
+main { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 40px 20px; animation: rise .6s ease both; }
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: clamp(2rem, 6vw, 3.2rem); margin: 0 0 8px; letter-spacing: -.02em; }
+h2 { margin: 36px 0 14px; }
+h3 { margin: 0 0 8px; }
+.title { margin-bottom: 28px; }
+.title p, .label, time { color: #a83560; }
+.hero { display: flex; flex-wrap: wrap-reverse; align-items: center; justify-content: space-between; gap: 40px; min-height: 60vh; }
+.intro { flex: 1 1 340px; }
+.hello { color: #a83560; margin: 0; }
+.role { font-size: 1.25rem; font-weight: 600; }
+.button { display: inline-block; margin: 6px 6px 0 0; padding: 11px 24px; border: 1px solid #b03a64; border-radius: 30px; background: #b03a64; color: #fff; text-decoration: none; transition: transform .25s, box-shadow .25s; }
+.button.outline { background: transparent; color: #b03a64; }
+.button:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(176,58,100,.22); }
+.photo, .shot { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #ffe8ee; color: #a05670; }
+.photo { width: 260px; height: 260px; margin: 0 auto; border-radius: 50%; box-shadow: 0 0 0 10px #fff, 0 18px 40px rgba(176,58,100,.18); animation: float 6s ease-in-out infinite; }
+.photo img, .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.shot { aspect-ratio: 16 / 9; border-radius: 10px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+.grid .card { margin: 0; }
+.card { display: block; margin-bottom: 20px; padding: 24px; background: #fff; border: 1px solid #f6dde4; border-radius: 16px; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.card:hover { box-shadow: 0 14px 30px rgba(176,58,100,.12); }
+.card h2 { margin-top: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+.tags li { padding: 4px 13px; border-radius: 20px; background: #ffeef2; font-size: .92rem; }
+.timeline { list-style: none; margin: 0; padding: 0 0 0 24px; border-left: 2px solid #f4c6d3; }
+.timeline li { position: relative; margin-bottom: 26px; }
+.timeline li::before { content: ""; position: absolute; left: -31px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: #c2527a; }
+.timeline h3, .timeline p { margin: 0; }
+.zoom { display: block; width: 100%; padding: 0; margin-bottom: 14px; border: 0; background: #fbf1f3; border-radius: 8px; overflow: hidden; cursor: zoom-in; }
+.zoom img { display: block; width: 100%; height: 190px; object-fit: contain; transition: transform .35s; }
+.zoom:hover img { transform: scale(1.04); }
+dialog { padding: 0; border: 0; border-radius: 10px; max-width: 94vw; max-height: 94vh; cursor: zoom-out; }
+dialog img { display: block; max-width: 94vw; max-height: 94vh; }
+dialog::backdrop { background: rgba(40,20,28,.8); }
+footer { text-align: center; padding: 24px; font-size: .85rem; color: #7c646c; }
+.reveal.hidden { opacity: 0; transform: translateY(24px); }
+.reveal { transition: opacity .6s ease, transform .6s ease, box-shadow .3s; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes float { 50% { transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+.shots figure { margin: 0; }
+.shots .zoom { margin: 0; }
+figcaption { margin-top: 6px; font-size: .9rem; color: #7c646c; }
+.logo { display: block; width: min(240px, 100%); margin-bottom: 8px; }
